@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '../ui/Icon';
+import { StormGame, type GameTexts } from './StormGame';
 
-type Texts = { eyebrow: string; title: string; text: string; home: string; contact: string };
+type Texts = { eyebrow: string; title: string; text: string; home: string; contact: string; game: GameTexts };
 
 /** The 404 page can't read route params, so it follows <html lang> (set by the layout). */
 export function NotFoundBody({ texts }: { texts: Record<'en' | 'nl' | 'pt', Texts> }) {
@@ -23,6 +24,7 @@ export function NotFoundBody({ texts }: { texts: Record<'en' | 'nl' | 'pt', Text
         <Link className="btn btn--primary" href="/"><span>{t.home}</span><Icon name="arrow" className="btn__end" /></Link>
         <Link className="btn btn--ghost" href="/contact"><span>{t.contact}</span></Link>
       </div>
+      <StormGame t={t.game} />
     </section>
   );
 }

@@ -10,7 +10,7 @@ type Ns = 'privacy' | 'terms' | 'cookiesPage' | 'disclaimer';
 
 export function LegalPage({ d, ns, lang }: { d: Dict; ns: Ns; lang: Lang }) {
   const page = d[ns];
-  const on = { form: features.contactForm(), noForm: !features.contactForm(), analytics: features.analytics() };
+  const on = { form: features.contactForm(), noForm: !features.contactForm(), analytics: features.analytics(), stream: features.stream() };
   const sections = page.sections.filter((s) => !('only' in s) || !s.only || on[s.only as keyof typeof on]);
   const vars = { name: LEGAL.name, email: LEGAL.email, days: LEGAL.retentionDays };
   const date = new Intl.DateTimeFormat(locales[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(LEGAL.updated));

@@ -41,6 +41,13 @@ export const status: { state: 'free' | 'signed'; team?: string; role?: string } 
  */
 export const DISCORD_USER_ID = '1182557545894789131';
 
+/**
+ * Live stream indicator. Set the platform and channel name to show a
+ * "Live on …" badge while you stream; leave the channel empty to hide it.
+ * Can also be set with STREAM_PLATFORM / STREAM_CHANNEL env vars.
+ */
+export const stream: { platform: 'twitch' | 'kick'; channel: string } = { platform: 'twitch', channel: '' };
+
 export type SocialId = 'youtube' | 'x' | 'discord' | 'tracker';
 export interface Social {
   id: SocialId;

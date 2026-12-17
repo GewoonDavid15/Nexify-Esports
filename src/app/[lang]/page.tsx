@@ -7,6 +7,7 @@ import { Typewriter } from '@/components/motion/Typewriter';
 import { Avatar } from '@/components/ui/Avatar';
 import { DiscordStatus, NowPlaying } from '@/components/sections/DiscordStatus';
 import { Events } from '@/components/sections/Events';
+import { LiveBadge } from '@/components/sections/LiveBadge';
 import { AvailabilityBadge, CtaBand, SectionHead, StatBar, Tile, TileIcon } from '@/components/sections/Blocks';
 import { Highlights } from '@/components/sections/Experience';
 import { availability } from '@/lib/status';
@@ -38,6 +39,7 @@ export default async function Home({ params }: LangParams) {
           <div className="hero__me rise" style={{ '--d': 0 } as CSSProperties}>
             <Avatar size={88} alt={d.common.avatarAlt} className="avatar--hero" />
             <AvailabilityBadge d={d} />
+            <LiveBadge t={{ twitch: d.common.liveTwitch, kick: d.common.liveKick, newTab: d.common.newTab }} />
             <DiscordStatus handle="officialnexify" t={{ label: d.common.discordLabel, online: d.common.discordOnline, idle: d.common.discordIdle, dnd: d.common.discordDnd, offline: d.common.discordOffline, playing: d.common.discordPlaying }} />
           </div>
           <h1 id="hero-title" className="hero__title rise" style={{ '--d': 1 } as CSSProperties}>

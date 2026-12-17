@@ -43,6 +43,7 @@ Because the pages are static, the CSP is a static header (`next.config.ts`) and 
 | Testimonials | `src/lib/testimonials.ts`. Real quotes only, shared with permission |
 | Updates log | `src/lib/updates.ts`, shown on `/nexify-dev` |
 | Avatar | `public/img/avatar.webp` |
+| Live stream badge | `stream` in `src/lib/config.ts` (platform `twitch` or `kick` + channel name), or `STREAM_PLATFORM` / `STREAM_CHANNEL`. Shows "Live on …" on the home page only while you're live; the privacy page adds a matching section |
 | Upcoming events | `src/lib/events.ts`. Shown on the home page as "Coming up"; hidden while empty, past events hide themselves |
 | Portfolio work | `src/lib/work.ts` + images in `public/work/`. Real work only, with permission; the empty state shows until you add some |
 | Media kit | `/media-kit`. Run `npm run build:mediakit` after `npm run build` to regenerate the PDFs in `public/media-kit/` |
@@ -79,7 +80,7 @@ Spam protection: honeypot, signed render timestamp (3 s–2 h), the server actio
 | Contact form | `DISCORD_WEBHOOK_URL` (see above) |
 | Visitor statistics (cookieless Vercel Web Analytics) | Enable *Analytics* in the Vercel project, then set `ENABLE_ANALYTICS=1` and redeploy. The privacy page adds a section about it automatically |
 
-The site also has a light/dark switch (stored in `localStorage`, dark by default), a "Now playing" card while a game runs on Discord, and a hidden search command (try `gg` in Ctrl/⌘+K).
+The site also has a light/dark switch (stored in `localStorage`, dark by default), a "Now playing" card while a game runs on Discord, a hidden search command (try `gg` in Ctrl/⌘+K) and a small mini-game on the 404 page (best score kept in `localStorage`).
 
 ## CV
 
@@ -105,6 +106,8 @@ npm run check        # TypeScript + Vitest (translations)
 ```bash
 npm run build && npm run test:e2e
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the typecheck, unit tests, build and browser tests on every push and pull request.
 
 The e2e run uses Playwright to cover:
 - every route × language × viewport, checking console errors (including CSP), overflow and links

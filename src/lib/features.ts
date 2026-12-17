@@ -1,5 +1,6 @@
 import 'server-only';
 import { isConfigured } from './contact/discord';
+import { streamConfig } from './live/check';
 
 /**
  * Optional features, switched on by environment variables in Vercel.
@@ -10,5 +11,7 @@ export const features = {
   /** Contact form → private Discord channel. Needs DISCORD_WEBHOOK_URL. */
   contactForm: () => isConfigured(),
   /** Cookieless Vercel Web Analytics. Needs ENABLE_ANALYTICS=1 (and Analytics enabled in the Vercel project). */
+  /** Live badge. Needs a channel in `stream` (config.ts) or STREAM_CHANNEL. */
+  stream: () => streamConfig() !== null,
   analytics: () => process.env.ENABLE_ANALYTICS === '1' && !!process.env.VERCEL,
 };

@@ -139,6 +139,19 @@ try {
     if ((await fetch(`${base}/manifest.webmanifest`)).status !== 200) fail('web manifest missing');
     await ctx.close();
   }
+  // 404 mini-game starts and scores
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/does-not-exist`, { waitUntil: 'networkidle' });
+    await page.locator('.game button').click();
+    await page.waitForTimeout(1200);
+    const score = Number((await page.textContent('.game__scores strong')) || 0);
+    if (!(score > 0)) fail('404 mini-game did not start');
+    const live = await (await fetch(`${base}/api/live`)).json();
+    if (typeof live.enabled !== 'boolean') fail('live status payload invalid');
+    await ctx.close();
+  }
   // Reduced motion: nothing stays hidden
   {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
