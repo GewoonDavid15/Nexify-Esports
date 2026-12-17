@@ -109,6 +109,8 @@ npm run build && npm run test:e2e
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the typecheck, unit tests, build and browser tests on every push and pull request.
 
+Dependabot (`.github/dependabot.yml`) opens a pull request every Monday with dependency updates (minor and patch grouped into one). Merge it when CI is green; major updates come as separate pull requests to review on their own.
+
 The e2e run uses Playwright to cover:
 - every route × language × viewport, checking console errors (including CSP), overflow and links
 - the mobile menu and language switch
