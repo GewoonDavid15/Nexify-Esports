@@ -1,4 +1,6 @@
 import 'server-only';
+import fs from 'node:fs';
+import nodePath from 'node:path';
 import type { Metadata } from 'next';
 import { LANGS, site, type Lang } from './config';
 import { locales, type Dict } from './i18n';
@@ -12,7 +14,8 @@ export async function pageMeta(params: LangParams['params'], key: keyof Dict['me
   const title = key === 'home' ? m.title : `${m.title} · ${site.name}`;
   const url = (code: Lang) => `${base}${path}${code === 'en' ? '' : `?lang=${code}`}`;
   const slug = path === '/' ? 'home' : path.slice(1);
-  const og = `${base}/og/${lang}/${slug}.jpg`;
+  // Per-page share image when one was rendered (npm run build:og-pages), else the default.
+  const og = fs.existsSync(nodePath.join(process.cwd(), 'public/og', lang, `${slug}.jpg`)) ? `${base}/og/${lang}/${slug}.jpg` : `${base}${site.ogImage}`;
   const languages: Record<string, string> = Object.fromEntries(LANGS.map((c) => [locales[c], url(c)]));
   languages['x-default'] = url('en');
   return {

@@ -86,6 +86,8 @@ const en = {
     terms: 'Terms',
     cookies: 'Cookies',
     disclaimer: 'Disclaimer',
+    setup: 'Setup',
+    clips: 'Clips',
   },
 
   countries: { NL: 'Netherlands', PT: 'Portugal', SE: 'Sweden', US: 'United States', UK: 'United Kingdom' },
@@ -167,6 +169,8 @@ const en = {
     disclaimer: { title: 'Disclaimer', description: 'Important notes about the information on this website.' },
     mediaKit: { title: 'Media kit', description: 'Nexify’s media kit: profile, experience, highlights, skills and contact on one page.' },
     notFound: { title: 'Page not found', description: 'This page doesn’t exist.' },
+    setup: { title: 'Setup', description: 'The gear and settings Nexify plays competitive Fortnite with.' },
+    clips: { title: 'Clips', description: 'Clips and highlights from Nexify’s Fortnite matches and streams.' },
   },
 
   home: {
@@ -436,6 +440,21 @@ const en = {
     languages: 'Languages',
     contact: 'Contact',
     note: 'Based on Nexify’s official resume.',
+    pressTitle: 'Press kit',
+    pressLead: 'For announcements and coverage: bios, avatar and logo, ready to use.',
+    bioShortLabel: 'Short bio',
+    bioLongLabel: 'Long bio',
+    bioShort: 'Nexify is a Portuguese esports social media manager and competitive Fortnite player (Controller on PC), based in the Netherlands and active in esports since 2020.',
+    bioLong: 'Nexify is a Portuguese esports social media manager and competitive Fortnite player based in the Netherlands. Active since 2020, Nexify founded Novaris Esports across Portugal and Sweden and grew its Discord community to 1,500+ members, then played for and ran social media for organizations including NorthCore, Lusitania, Vertex, NovaRise, Aether and Haze Esports — from roster reveals and live match updates to community engagement. Nexify also builds custom Discord bots and OBS stream overlays, and speaks Portuguese, Dutch and English.',
+    copy: 'Copy',
+    copied: 'Bio copied',
+    downloadsTitle: 'Downloads',
+    dlZip: 'Full press kit (ZIP)',
+    dlZipNote: 'Bios in English, Dutch and Portuguese, avatar, logos and the media kit PDFs.',
+    dlAvatar: 'Avatar (PNG)',
+    dlLogo: 'Logo (SVG)',
+    dlLogoPng: 'Logo (PNG)',
+    qr: 'Scan for the full website',
   },
 
   updates: {
@@ -458,6 +477,21 @@ const en = {
     kinds: { graphic: 'Graphic', post: 'Post', video: 'Video', campaign: 'Campaign' },
     view: 'View the original',
     results: 'Results',
+  },
+
+  setupPage: {
+    eyebrow: 'Setup',
+    title: 'My *setup*',
+    lead: 'The gear and settings I play competitive Fortnite with.',
+    gearTitle: 'Gear',
+    settingsTitle: 'Settings',
+    categories: { controller: 'Controller', pc: 'PC', monitor: 'Monitor', headset: 'Headset', chair: 'Chair', other: 'Other' },
+  },
+
+  clipsPage: {
+    eyebrow: 'Clips',
+    title: 'Clips & *highlights*',
+    lead: 'Moments from my matches and streams.',
   },
 
   legal: {

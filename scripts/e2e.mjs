@@ -152,6 +152,23 @@ try {
     if (typeof live.enabled !== 'boolean') fail('live status payload invalid');
     await ctx.close();
   }
+  // Media kit: QR code, press bios copy, press files; empty setup/clips pages stay hidden
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/media-kit`, { waitUntil: 'networkidle' });
+    if (!(await page.locator('.mk__qrcode svg').count())) fail('media kit QR code missing');
+    await page.locator('.press .copy-btn').first().click();
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    if (!clip.startsWith('Nexify is')) fail(`press bio copy wrong: ${clip.slice(0, 40)}`);
+    for (const f of ['Nexify-Press-Kit.zip', 'nexify-avatar.png', 'nexify-logo.svg', 'nexify-logo.png']) {
+      if ((await fetch(`${base}/press/${f}`)).status !== 200) fail(`press file missing: ${f}`);
+    }
+    for (const p of ['/setup', '/clips']) {
+      if ((await fetch(`${base}${p}`)).status !== 404) fail(`${p} should be hidden while empty`);
+    }
+    await ctx.close();
+  }
   // Reduced motion: nothing stays hidden
   {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });

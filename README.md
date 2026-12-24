@@ -46,7 +46,9 @@ Because the pages are static, the CSP is a static header (`next.config.ts`) and 
 | Live stream badge | `stream` in `src/lib/config.ts` (platform `twitch` or `kick` + channel name), or `STREAM_PLATFORM` / `STREAM_CHANNEL`. Shows "Live on …" on the home page only while you're live; the privacy page adds a matching section |
 | Upcoming events | `src/lib/events.ts`. Shown on the home page as "Coming up"; hidden while empty, past events hide themselves |
 | Portfolio work | `src/lib/work.ts` + images in `public/work/`. Real work only, with permission; the empty state shows until you add some |
-| Media kit | `/media-kit`. Run `npm run build:mediakit` after `npm run build` to regenerate the PDFs in `public/media-kit/` |
+| Media kit | `/media-kit`. Run `npm run build:mediakit` after `npm run build` to regenerate the PDFs in `public/media-kit/` and the press kit in `public/press/` (avatar, logos, bios, ZIP; needs `zip`). Bios live in the `mediaKit` dictionary entries; the PDF's QR code points to `PUBLIC_SITE_URL` or `PRODUCTION_URL` in `src/lib/config.ts` |
+| Setup | `src/lib/setup.ts` (gear + settings). `/setup` and its links appear once you add something |
+| Clips | `src/lib/clips.ts` + MP4 and poster files in `public/clips/` (hosted on the site, no YouTube). `/clips` and its links appear once you add one |
 
 The site also includes:
 - a search palette (**Ctrl/⌘+K** or `/`)
@@ -109,7 +111,7 @@ npm run build && npm run test:e2e
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the typecheck, unit tests, build and browser tests on every push and pull request.
 
-Dependabot (`.github/dependabot.yml`) opens a pull request every Monday with dependency updates (minor and patch grouped into one). Merge it when CI is green; major updates come as separate pull requests to review on their own.
+Dependabot (`.github/dependabot.yml`) opens a pull request every Monday with dependency updates (minor and patch grouped into one). `main` is protected: changes, including these pull requests, can only land once the CI check is green. Merge it when CI is green; major updates come as separate pull requests to review on their own.
 
 The e2e run uses Playwright to cover:
 - every route × language × viewport, checking console errors (including CSP), overflow and links

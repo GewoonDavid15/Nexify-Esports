@@ -1,7 +1,8 @@
 import { i18nFromParams, type LangParams } from '@/lib/i18n/server';
 import { pageMeta } from '@/lib/meta';
 import { experience, skillGroups, tools } from '@/lib/resume';
-import { site, socials } from '@/lib/config';
+import QRCode from 'qrcode';
+import { PRODUCTION_URL, site, socials } from '@/lib/config';
 import { availability } from '@/lib/status';
 import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icon';
@@ -18,6 +19,8 @@ export default async function MediaKit({ params }: LangParams) {
   const a = availability(d);
   const roles = [...experience].reverse();
   const pdf = `/media-kit/Nexify-Media-Kit-${lang.toUpperCase()}.pdf`;
+  const siteLink = `${process.env.PUBLIC_SITE_URL || PRODUCTION_URL}${lang === 'en' ? '' : `/?lang=${lang}`}`;
+  const qr = await QRCode.toString(siteLink, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#15111f', light: '#ffffff' } });
   return (
     <section className="mk-wrap" aria-labelledby="mk-title">
       <div className="wrap">
@@ -66,9 +69,43 @@ export default async function MediaKit({ params }: LangParams) {
               <li><Icon name="mail" />{site.contactEmail}</li>
               {socials.map((s) => <li key={s.id}><Icon name={s.id} />{s.href ? s.href.replace('https://', '') : s.handle}</li>)}
             </ul>
+            <div className="mk__qr">
+              <span className="mk__qrcode" aria-hidden dangerouslySetInnerHTML={{ __html: qr }} />
+              <p>{k.qr}<br /><strong>{siteLink.replace('https://', '')}</strong></p>
+            </div>
             <p className="mk__note">{k.note}</p>
           </footer>
         </article>
+        <section className="press noprint" aria-labelledby="press-title" data-reveal="">
+          <div className="press__head">
+            <h2 id="press-title" className="press__title">{k.pressTitle}</h2>
+            <p>{k.pressLead}</p>
+          </div>
+          <div className="press__grid">
+            <div className="press__bios">
+              {[{ id: 'short', label: k.bioShortLabel, text: k.bioShort }, { id: 'long', label: k.bioLongLabel, text: k.bioLong }].map((b) => (
+                <div key={b.id} className="press__bio">
+                  <div className="press__bio-head">
+                    <h3>{b.label}</h3>
+                    <button type="button" className="copy-btn copy-btn--sm" data-copy={b.text} data-copied={k.copied}>
+                      <Icon name="copy" className="copy-btn__icon" /><Icon name="check" className="copy-btn__done" /><span>{k.copy}</span>
+                    </button>
+                  </div>
+                  <p data-bio={b.id}>{b.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="press__dl">
+              <h3>{k.downloadsTitle}</h3>
+              <a className="press__file press__file--main" href="/press/Nexify-Press-Kit.zip" download>
+                <Icon name="download" /><span><strong>{k.dlZip}</strong><small>{k.dlZipNote}</small></span>
+              </a>
+              <a className="press__file" href="/press/nexify-avatar.png" download><Icon name="user" /><span>{k.dlAvatar}</span></a>
+              <a className="press__file" href="/press/nexify-logo.svg" download><Icon name="layers" /><span>{k.dlLogo}</span></a>
+              <a className="press__file" href="/press/nexify-logo.png" download><Icon name="layers" /><span>{k.dlLogoPng}</span></a>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );

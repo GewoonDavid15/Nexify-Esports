@@ -86,6 +86,8 @@ const nl: Dict = {
     terms: 'Voorwaarden',
     cookies: 'Cookies',
     disclaimer: 'Disclaimer',
+    setup: 'Setup',
+    clips: 'Clips',
   },
 
   countries: { NL: 'Nederland', PT: 'Portugal', SE: 'Zweden', US: 'Verenigde Staten', UK: 'Verenigd Koninkrijk' },
@@ -167,6 +169,8 @@ const nl: Dict = {
     disclaimer: { title: 'Disclaimer', description: 'Belangrijke opmerkingen over de informatie op deze website.' },
     mediaKit: { title: 'Mediakit', description: 'De mediakit van Nexify: profiel, ervaring, hoogtepunten, vaardigheden en contact op één pagina.' },
     notFound: { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet.' },
+    setup: { title: 'Setup', description: 'De gear en instellingen waarmee Nexify competitief Fortnite speelt.' },
+    clips: { title: 'Clips', description: 'Clips en hoogtepunten uit de Fortnite-wedstrijden en streams van Nexify.' },
   },
 
   home: {
@@ -436,6 +440,21 @@ const nl: Dict = {
     languages: 'Talen',
     contact: 'Contact',
     note: 'Gebaseerd op het officiële cv van Nexify.',
+    pressTitle: 'Persmateriaal',
+    pressLead: 'Voor aankondigingen en artikelen: bio’s, avatar en logo, klaar voor gebruik.',
+    bioShortLabel: 'Korte bio',
+    bioLongLabel: 'Lange bio',
+    bioShort: 'Nexify is een Portugese esports social media manager en competitieve Fortnite-speler (controller op pc), woont in Nederland en is sinds 2020 actief in esports.',
+    bioLong: 'Nexify is een Portugese esports social media manager en competitieve Fortnite-speler die in Nederland woont. Sinds 2020 actief: Nexify richtte Novaris Esports op in Portugal en Zweden en liet de Discord-community groeien tot meer dan 1.500 leden, en speelde daarna voor en deed de social media van organisaties als NorthCore, Lusitania, Vertex, NovaRise, Aether en Haze Esports — van rosteraankondigingen en live wedstrijdupdates tot community-engagement. Nexify bouwt ook eigen Discord-bots en OBS-streamoverlays, en spreekt Portugees, Nederlands en Engels.',
+    copy: 'Kopiëren',
+    copied: 'Bio gekopieerd',
+    downloadsTitle: 'Downloads',
+    dlZip: 'Volledig persmateriaal (ZIP)',
+    dlZipNote: 'Bio’s in het Engels, Nederlands en Portugees, avatar, logo’s en de mediakit-pdf’s.',
+    dlAvatar: 'Avatar (PNG)',
+    dlLogo: 'Logo (SVG)',
+    dlLogoPng: 'Logo (PNG)',
+    qr: 'Scan voor de volledige website',
   },
 
   updates: {
@@ -458,6 +477,21 @@ const nl: Dict = {
     kinds: { graphic: 'Graphic', post: 'Post', video: 'Video', campaign: 'Campagne' },
     view: 'Bekijk het origineel',
     results: 'Resultaten',
+  },
+
+  setupPage: {
+    eyebrow: 'Setup',
+    title: 'Mijn *setup*',
+    lead: 'De gear en instellingen waarmee ik competitief Fortnite speel.',
+    gearTitle: 'Gear',
+    settingsTitle: 'Instellingen',
+    categories: { controller: 'Controller', pc: 'Pc', monitor: 'Monitor', headset: 'Headset', chair: 'Stoel', other: 'Overig' },
+  },
+
+  clipsPage: {
+    eyebrow: 'Clips',
+    title: 'Clips & *hoogtepunten*',
+    lead: 'Momenten uit mijn wedstrijden en streams.',
   },
 
   legal: {

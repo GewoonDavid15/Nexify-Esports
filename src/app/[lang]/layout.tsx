@@ -18,6 +18,8 @@ import { site, socials } from '@/lib/config';
 import { fmt } from '@/lib/i18n/fmt';
 import { themeBootScript } from '@/lib/client/theme';
 import { features } from '@/lib/features';
+import { hasSetup } from '@/lib/setup';
+import { clips } from '@/lib/clips';
 import { Analytics } from '@vercel/analytics/next';
 
 export const viewport: Viewport = { themeColor: '#0a0b10', colorScheme: 'dark' };
@@ -43,6 +45,8 @@ export default async function RootLayout({ children, params }: { children: React
   const palette: PaletteItem[] = [
     { id: 'home', label: d.nav.home, group: c.searchPages, icon: 'user', href: '/' },
     ...nav.map((n) => ({ id: n.href.slice(1), label: n.label, group: c.searchPages, icon: 'arrow' as const, href: n.href })),
+    ...(clips.length ? [{ id: 'clips', label: d.nav.clips, group: c.searchPages, icon: 'film' as const, href: '/clips' }] : []),
+    ...(hasSetup() ? [{ id: 'setup', label: d.nav.setup, group: c.searchPages, icon: 'gamepad' as const, href: '/setup' }] : []),
     { id: 'testimonials', label: d.nav.testimonials, group: c.searchPages, icon: 'quote', href: '/testimonials' },
     { id: 'contact', label: d.nav.contact, group: c.searchPages, icon: 'mail', href: '/contact' },
     { id: 'privacy', label: d.nav.privacy, group: c.searchPages, icon: 'info', href: '/privacy' },

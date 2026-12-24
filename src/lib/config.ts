@@ -77,6 +77,9 @@ export const PATH_HEADER = 'x-nexify-path';
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
 
 /** Base URL for canonical/OG/sitemap links. */
+/** Public address of the live site (used where a fixed URL is needed, like the media kit QR code). */
+export const PRODUCTION_URL = 'https://nezifyesportss.vercel.app';
+
 export function siteUrl(fallbackOrigin = ''): string {
   const fromEnv = process.env.PUBLIC_SITE_URL
     || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');

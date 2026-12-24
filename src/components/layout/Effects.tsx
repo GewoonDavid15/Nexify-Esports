@@ -92,11 +92,12 @@ export function Effects({ copiedLabel }: { copiedLabel: string }) {
       const value = btn.dataset.copy || '';
       try {
         await navigator.clipboard.writeText(value);
-        show(`${copiedLabel}: ${value}`);
+        show(btn.dataset.copied || `${copiedLabel}: ${value}`);
         btn.classList.add('is-copied');
         setTimeout(() => btn.classList.remove('is-copied'), 1800);
       } catch {
-        show(btn.dataset.failed || value);
+        // Long texts (bios) aren't repeated in the toast.
+        show(btn.dataset.failed || (value.length > 60 ? '' : value));
       }
     };
     document.addEventListener('click', onClick);

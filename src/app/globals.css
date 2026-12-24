@@ -755,3 +755,48 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--accent-2); back
 .game__overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: color-mix(in srgb, var(--bg) 55%, transparent); }
 .game__over { margin: 0; font: 600 1.25rem/1.2 var(--display); color: var(--strong); }
 .game__help { margin: 12px 0 0; font-size: 0.86rem; color: var(--muted); }
+
+/* Media kit: QR code + press kit */
+.mk__qr { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.mk__qrcode { flex: none; display: block; width: 84px; height: 84px; padding: 6px; border-radius: 10px; background: #fff; }
+.mk__qrcode svg { display: block; width: 100%; height: 100%; }
+.mk__qr p { margin: 0; font-size: 0.86rem; color: var(--text-2); }
+.mk__qr strong { color: var(--strong); font-weight: 600; }
+.press { margin-top: clamp(32px, 5vw, 56px); padding: clamp(20px, 3vw, 32px); border-radius: var(--r); border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+.press__head { margin-bottom: 20px; }
+.press__title { margin: 0 0 6px; font-size: 1.4rem; }
+.press__head p { margin: 0; color: var(--text-2); }
+.press__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.press__bios { display: grid; gap: 14px; }
+.press__bio { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.press__bio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.press__bio h3, .press__dl h3 { margin: 0; font: 500 0.78rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.press__bio p { margin: 0; color: var(--text); font-size: 0.95rem; }
+.copy-btn--sm { padding: 6px 12px; font-size: 0.85rem; border-radius: 10px; }
+.copy-btn--sm .icon { width: 15px; height: 15px; }
+.press__dl { display: grid; gap: 10px; }
+.press__dl h3 { margin-bottom: 2px; }
+.press__file { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); color: var(--text); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.press__file:hover { color: var(--strong); border-color: var(--accent-line); background: var(--accent-soft); }
+.press__file .icon { flex: none; color: var(--accent); }
+.press__file span { display: grid; gap: 2px; }
+.press__file small { color: var(--muted); font-size: 0.82rem; }
+.press__file--main { border-color: var(--accent-line); background: var(--accent-soft); }
+@media (max-width: 860px) { .press__grid { grid-template-columns: 1fr; } }
+
+/* Setup */
+.gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.gear__item { position: relative; display: flex; gap: 16px; padding: 20px; border-radius: var(--r); border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+.gear__icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 13px; color: var(--ink); background: var(--accent-grad); }
+.gear__cat { margin: 0; font: 500 0.76rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.gear__name { margin: 2px 0 0; font: 600 1.05rem/1.35 var(--display); color: var(--strong); }
+.gear__name a { color: inherit; }
+.gear__note { margin: 4px 0 0; color: var(--text-2); font-size: 0.92rem; }
+
+/* Clips */
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.clip { overflow: hidden; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.clip__video { display: block; width: 100%; height: auto; background: #000; }
+.clip__body { padding: 16px 20px 18px; }
+.clip__title { margin: 0; font-size: 1.05rem; }
+.clip__meta { margin: 4px 0 0; font: 500 0.8rem/1.3 var(--mono); color: var(--muted); }

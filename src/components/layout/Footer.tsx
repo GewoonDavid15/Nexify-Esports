@@ -5,10 +5,12 @@ import { fmt } from '@/lib/i18n/fmt';
 import { LogoMark } from '../ui/Logo';
 import { Icon } from '../ui/Icon';
 import { Socials } from '../sections/Socials';
+import { hasSetup } from '@/lib/setup';
+import { clips } from '@/lib/clips';
 
 const groups = (d: Dict) => [
   { title: d.common.footerPages, links: [['/', d.nav.home], ['/about', d.nav.about], ['/achievements', d.nav.achievements], ['/resume', d.nav.resume], ['/skills', d.nav.skills], ['/services', d.nav.services]] },
-  { title: d.common.footerMore, links: [['/portfolio', d.nav.portfolio], ['/testimonials', d.nav.testimonials], ['/nexify-dev', d.nav.nexifyDev], ['/media-kit', d.nav.mediaKit], ['/contact', d.nav.contact]] },
+  { title: d.common.footerMore, links: [['/portfolio', d.nav.portfolio], ...(clips.length ? [['/clips', d.nav.clips]] : []), ...(hasSetup() ? [['/setup', d.nav.setup]] : []), ['/testimonials', d.nav.testimonials], ['/nexify-dev', d.nav.nexifyDev], ['/media-kit', d.nav.mediaKit], ['/contact', d.nav.contact]] },
   { title: d.common.footerLegal, links: [['/privacy', d.nav.privacy], ['/terms', d.nav.terms], ['/cookies', d.nav.cookies], ['/disclaimer', d.nav.disclaimer]] },
 ];
 
